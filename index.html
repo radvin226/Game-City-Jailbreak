@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game City — Jailbreak Hosts</title>
+<style>
+  :root {
+    --bg-1: #0b0f1a; --bg-2: #131a2e;
+    --accent: #6c8cff; --accent-2: #a78bfa;
+    --text: #e8ecf8; --muted: #8b93a8;
+    --card: rgba(255,255,255,.04); --border: rgba(255,255,255,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    min-height: 100vh; 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    color: var(--text);
+    /* 👇 پس‌زمینه جدید با یک لایه تاریک برای خوانایی متن */
+    background: 
+      linear-gradient(rgba(11, 15, 26, 0.7), rgba(11, 15, 26, 0.8)),
+      url("Neon Game City Gaming Wallpaper.png") center/cover fixed no-repeat;
+    background-color: var(--bg-1);
+    display: flex; flex-direction: column; align-items: center; padding: 24px 16px;
+  }
+
+  .topbar {
+    width: 100%; max-width: 980px; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; backdrop-filter: blur(12px); margin-bottom: 28px;
+  }
+  .topbar span { font-size: 1.15rem; font-weight: 600; letter-spacing: 1px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  
+  .hero { text-align: center; margin-bottom: 26px; }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: .5px;
+    text-shadow: 0 0 20px rgba(108,140,255,0.3);
+  }
+  .hero .tagline { margin-top: 6px; font-size: .95rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  #status { margin-top: 10px; min-height: 1.6rem; font-size: 1rem; color: var(--muted); transition: color .25s ease; }
+  #status.active { color: var(--accent-2); }
+  
+  .section { width: 100%; max-width: 980px; margin-bottom: 26px; }
+  .section-title { font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--accent); }
+  
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  
+  .card {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 36px 12px; text-decoration: none; color: var(--text); background: var(--card);
+    border: 1px solid var(--border); border-radius: 16px; font-size: 1.25rem; font-weight: 700; letter-spacing: .5px;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    overflow: hidden; cursor: pointer; backdrop-filter: blur(10px);
+  }
+  .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(108,140,255,.18), transparent 60%); opacity: 0; transition: opacity .25s ease; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(108,140,255,.55); box-shadow: 0 10px 30px -10px rgba(108,140,255,.5); }
+  .card:hover::before { opacity: 1; }
+  .card:active { transform: translateY(-1px); }
+  .card .label { position: relative; z-index: 1; }
+  .card .sub { position: relative; z-index: 1; margin-top: 8px; font-size: .75rem; font-weight: 500; color: var(--accent-2); letter-spacing: 2px; }
+  
+  .card.allinone { border-color: rgba(167,139,250,.3); background: linear-gradient(160deg, rgba(108,140,255,.08), rgba(167,139,250,.05)); }
+  .card.allinone:hover { border-color: rgba(167,139,250,.7); box-shadow: 0 10px 30px -10px rgba(167,139,250,.6); }
+  
+  footer {
+    margin-top: auto; width: 100%; max-width: 980px; padding: 22px; text-align: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    backdrop-filter: blur(12px); font-size: .9rem; color: var(--muted); line-height: 1.9;
+  }
+  footer .name { color: var(--accent); font-weight: 700; }
+  footer .tg { color: var(--accent-2); font-weight: 600; direction: ltr; unicode-bidi: embed; }
+  
+  #host-frame { display: none; position: fixed; inset: 0; z-index: 9999; background: #000; }
+  #host-frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+  #close-btn {
+    position: fixed; top: 14px; left: 14px; z-index: 10000; padding: 10px 22px;
+    background: rgba(108,140,255,.95); color: #fff; border: 0; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+    box-shadow: 0 6px 20px rgba(108,140,255,.4); transition: transform .15s ease, background .15s ease;
+  }
+  #close-btn:hover { background: #8aa2ff; transform: scale(1.05); }
+  
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 26px 8px; font-size: 1.05rem; }
+    .topbar span { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span id="date">--/--/----</span>
+    <span id="clock">--:--</span>
+  </div>
+
+  <div class="hero">
+    <h1>Game City</h1>
+    <div class="tagline">Jailbreak Hosts</div>
+    <div id="status">Status</div>
+  </div>
+
+  <!-- 👇 فقط این دو گزینه باقی ماندند -->
+  <section class="section">
+    <div class="section-title">All-in-One Hosts</div>
+    <div class="grid">
+      <a class="card allinone" href="6.00-11.02/ntfonto-p30day/index.html" data-title="All-in-One 6.00 → 11.02">
+        <span class="label">6.00 → 11.02</span>
+        <span class="sub">AIO</span>
+      </a>
+      <a class="card allinone" href="5.05-14.02/index.html" data-title="All-in-One 5.05 → 14.02">
+        <span class="label">5.05 → 14.02</span>
+        <span class="sub">AIO</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Designed by <span class="name">Radvin</span><br>
+    Brand: <span class="tg">Game City</span>
+  </footer>
+
+  <div id="host-frame" aria-hidden="true">
+    <button id="close-btn" type="button">← Back</button>
+    <iframe id="frame" title="Game City Host" allow="fullscreen"></iframe>
+  </div>
+
+<script>
+  const BASE = "";
+
+  const dateEl  = document.getElementById('date');
+  const clockEl = document.getElementById('clock');
+  function tick() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    dateEl.textContent  = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  tick(); setInterval(tick, 1000);
+
+  const statusEl = document.getElementById('status');
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    const title = card.dataset.title || card.querySelector('.label').textContent;
+    card.addEventListener('mouseenter', () => { statusEl.textContent = title; statusEl.classList.add('active'); });
+    card.addEventListener('mouseleave', () => { statusEl.textContent = 'Status'; statusEl.classList.remove('active'); });
+  });
+
+  const frameBox = document.getElementById('host-frame');
+  const frame    = document.getElementById('frame');
+  const closeBtn = document.getElementById('close-btn');
+
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = card.getAttribute('href');
+      if (!href || href === '#') return;
+      
+      const url = BASE ? `${BASE.replace(/\/$/, '')}/${href}` : href;
+      
+      frame.src = url;
+      frameBox.style.display = 'block';
+      frameBox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      history.pushState({ hostOpen: true }, '', location.pathname + location.search);
+    });
+  });
+
+  function closeHost() {
+    frameBox.style.display = 'none';
+    frameBox.setAttribute('aria-hidden', 'true');
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  closeBtn.addEventListener('click', () => { closeHost(); if (history.state && history.state.hostOpen) history.back(); });
+  window.addEventListener('popstate', closeHost);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && frameBox.style.display === 'block') closeBtn.click(); });
+</script>
+</body>
+</html>
