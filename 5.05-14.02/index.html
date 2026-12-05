@@ -27,7 +27,6 @@
                 if (el) el.innerHTML = "فقط برای PS4 های با فریمور های 5.05 تا 14.02";
             });
         } else {
-            // status == 0 (UNCACHED): ابتدا باید به صفحه‌ی کش برویم تا AppCache پر شود
             if (window.applicationCache && window.applicationCache.status == 0) {
                 if (fwNum == 5.05 || fwNum == 5.07) {
                     window.location.replace("cache505.html");
@@ -48,7 +47,6 @@
                     });
                 }
             } else {
-                // کش موجود است → اکسپلویت مناسب را لود کن
                 if (fwNum == 5.05 || fwNum == 5.07) {
                     var script = document.createElement('script');
                     script.src = "505/exploit.js";
@@ -115,9 +113,8 @@
     <style>
         body{
             text-shadow: 0.2em 0.3em 0.3em black;
-            /* ⚠ اگر عکس در ریشه ریپو است، مسیر ../ درست است.
-               اگر داخل همین پوشه 5.05-14.02 است، ../ را حذف کن. */
-            background-image: url("../Neon Game City Gaming Wallpaper.png");
+            /* عکس داخل همین پوشه 5.05-14.02 است، پس مسیر نسبی بدون پیشوند */
+            background-image: url("Neon Game City Gaming Wallpaper.png");
             background-position: center;
             background-size: cover;
             background-attachment: fixed;
@@ -267,7 +264,6 @@
         با تشکر از حسن انتخاب شما کلوپ گیم سیتی
     </div>
 
-    <!-- Service Worker برای PC / موبایل (روی PS4 پشتیبانی نمی‌شود و بی‌اثر است) -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
