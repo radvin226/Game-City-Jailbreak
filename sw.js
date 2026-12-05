@@ -1,9 +1,10 @@
-const CACHE = 'game-city-v1';
+const CACHE = 'game-city-v2';
 
 const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
+  './neon-game-city.png',
   './5.05-14.02/index.html',
   './5.05-14.02/cache505.html',
   './5.05-14.02/cache700.html',
