@@ -1,0 +1,29 @@
+CACHE MANIFEST
+# v-2024-12-05-1
+
+CACHE:
+index.html
+manifest.json
+5.05-14.02/index.html
+5.05-14.02/cache505.html
+5.05-14.02/cache700.html
+5.05-14.02/cache900.html
+5.05-14.02/cachecss.html
+5.05-14.02/cacheslopkit.html
+5.05-14.02/includes/style.css
+5.05-14.02/Neon Game City Gaming Wallpaper.png
+5.05-14.02/505/exploit.js
+5.05-14.02/672/672entrypoint.js
+5.05-14.02/672/main.js
+5.05-14.02/700/alert.js
+5.05-14.02/900/alert.js
+5.05-14.02/css/main.js
+5.05-14.02/slopkit/chain_lapse.js
+5.05-14.02/slopkit/jb.js
+6.00-11.02/ntfonto-p30day/index.html
+6.00-11.02/ntfonto-p30day/includes/script.js
+6.00-11.02/ntfonto-p30day/includes/style.css
+6.00-11.02/ntfonto-p30day/src/main.js
+
+NETWORK:
+*
