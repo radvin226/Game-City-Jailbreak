@@ -1,307 +1,279 @@
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html manifest="../cache.manifest" lang="ar" dir="rtl">
 <head>
-        <meta charset='utf-8'>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Game City - Jailbreak Host 5.05 to 14.02</title>
-        <link rel="stylesheet" href="includes/style.css">
-        <script>
-            var uaFull = navigator.userAgent;
-            var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-            var isPS4 = match !== null;
-            var fwVersion = isPS4 ? match[1] : "Unknown";
-            var fwNum = parseFloat(fwVersion);
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game City - Jailbreak Host 5.05 to 14.02</title>
+    <link rel="stylesheet" href="includes/style.css">
+    <script>
+        var uaFull = navigator.userAgent;
+        var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+        var isPS4 = match !== null;
+        var fwVersion = isPS4 ? match[1] : "Unknown";
+        var fwNum = parseFloat(fwVersion);
 
-            function onScriptError() {
-                msgs.innerHTML = "کش یافت نشد.... لطفا کلیر کش کنید و از ابتدا هاست را وارد کنید.";
-            }
+        function getMsgs() {
+            return document.getElementById('msgs');
+        }
 
-            if (!isPS4) {
-                document.addEventListener("DOMContentLoaded", () => {
-                    msgs.innerHTML = "فقط برای PS4 های با فریمور های 5.05 تا 14.02";
-                });
-				} else {
-					if (window.applicationCache.status == '0') {
-						if (fwNum == 5.05 || fwNum == 5.07) {
-							window.location.replace("cache505.html");
-						} else if (fwNum >= 6.70 && fwNum <= 6.72) {
-							window.location.replace("cache700.html");
-						} else if (fwNum >= 7.00 && fwNum <= 8.52) {
-							window.location.replace("cache700.html");
-						} else if (fwNum >= 9.00 && fwNum <= 9.60) {
-							window.location.replace("cache900.html");
-						} else if (fwNum >= 10.00 && fwNum <= 11.02) {
-							window.location.replace("cachecss.html");
-						} else if (fwNum >= 11.50 && fwNum <= 14.02) {
-							window.location.replace("cacheslopkit.html");
-						} else {
-							document.addEventListener("DOMContentLoaded", () => {
-								msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-							});
-						}
+        function onScriptError() {
+            var el = getMsgs();
+            if (el) el.innerHTML = "کش یافت نشد.... لطفا کلیر کش کنید و از ابتدا هاست را وارد کنید.";
+        }
+
+        if (!isPS4) {
+            document.addEventListener("DOMContentLoaded", function () {
+                var el = getMsgs();
+                if (el) el.innerHTML = "فقط برای PS4 های با فریمور های 5.05 تا 14.02";
+            });
+        } else {
+            // status == 0 (UNCACHED): ابتدا باید به صفحه‌ی کش برویم تا AppCache پر شود
+            if (window.applicationCache && window.applicationCache.status == 0) {
+                if (fwNum == 5.05 || fwNum == 5.07) {
+                    window.location.replace("cache505.html");
+                } else if (fwNum >= 6.70 && fwNum <= 6.72) {
+                    window.location.replace("cache700.html");
+                } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                    window.location.replace("cache700.html");
+                } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                    window.location.replace("cache900.html");
+                } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                    window.location.replace("cachecss.html");
+                } else if (fwNum >= 11.50 && fwNum <= 14.02) {
+                    window.location.replace("cacheslopkit.html");
                 } else {
-                    if (fwNum == 5.05 || fwNum == 5.07) {
-                        var script = document.createElement('script');
-                        script.src = "505/exploit.js";
-                        script.onerror = onScriptError;
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum >= 6.70 && fwNum <= 6.72) {
-                        var script = document.createElement('script');
-                        script.src = "672/672entrypoint.js";
-                        script.onerror = onScriptError;
-                        script.onload = function () {
-                            var mainScript = document.createElement('script');
-                            mainScript.src = "672/main.js";
-                            mainScript.onerror = onScriptError;
-                            mainScript.onload = function () {
-                                setTimeout(function () {
-                                    if (typeof doJailBreak === "function") {
-                                        doJailBreak();
-                                    }
-                                }, 500);
-                            };
-                            document.head.appendChild(mainScript);
-                        };
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum >= 7.00 && fwNum <= 8.52) {
-                        var script = document.createElement('script');
-                        script.type = 'module';
-                        script.src = "700/alert.js";
-                        script.onerror = onScriptError;
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum >= 9.00 && fwNum <= 9.60) {
-                        var script = document.createElement('script');
-                        script.type = 'module';
-                        script.src = "900/alert.js";
-                        script.onerror = onScriptError;
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum >= 10.00 && fwNum <= 11.02) {
-                        var script = document.createElement('script');
-                        script.src = "css/main.js";
-                        script.onerror = onScriptError;
-                        script.onload = function () {
+                    document.addEventListener("DOMContentLoaded", function () {
+                        var el = getMsgs();
+                        if (el) el.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                    });
+                }
+            } else {
+                // کش موجود است → اکسپلویت مناسب را لود کن
+                if (fwNum == 5.05 || fwNum == 5.07) {
+                    var script = document.createElement('script');
+                    script.src = "505/exploit.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 6.70 && fwNum <= 6.72) {
+                    var script = document.createElement('script');
+                    script.src = "672/672entrypoint.js";
+                    script.onerror = onScriptError;
+                    script.onload = function () {
+                        var mainScript = document.createElement('script');
+                        mainScript.src = "672/main.js";
+                        mainScript.onerror = onScriptError;
+                        mainScript.onload = function () {
                             setTimeout(function () {
-                                doJb();
+                                if (typeof doJailBreak === "function") doJailBreak();
                             }, 500);
                         };
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum == 11.50 || fwNum == 11.52) {
-                        var script = document.createElement('script');
-                        script.type = 'module';
-                        script.src = "slopkit/chain_lapse.js";
-                        script.onerror = onScriptError;
-                        document.head.appendChild(script);
-                    }
-                    else if (fwNum >= 12.00 && fwNum <= 14.02) {
-                        var script = document.createElement('script');
-                        script.type = 'module';
-                        script.src = "slopkit/jb.js";
-                        script.onerror = onScriptError;
-                        document.head.appendChild(script);
-                    }
+                        document.head.appendChild(mainScript);
+                    };
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "700/alert.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "900/alert.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                    var script = document.createElement('script');
+                    script.src = "css/main.js";
+                    script.onerror = onScriptError;
+                    script.onload = function () {
+                        setTimeout(function () { doJb(); }, 500);
+                    };
+                    document.head.appendChild(script);
+                }
+                else if (fwNum == 11.50 || fwNum == 11.52) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "slopkit/chain_lapse.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 12.00 && fwNum <= 14.02) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "slopkit/jb.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
                 }
             }
-        </script>
-        <style>
-            body{
-                text-shadow: 0.2em 0.3em 0.3em black;
-                background-image: url("Neon Game City Gaming Wallpaper.png");
-                background-position: center;
-                background-size: cover;
-                background-attachment: fixed;
-                background-repeat: no-repeat;
-                background-color: #24272b;
-                color: white;
-                text-align: center;
-                overflow: hidden;
-                direction: rtl;
-                font-size:17px;
-            }
-            h1 {
-                text-shadow: 0.2em 0.3em 0.3em black;
-                font-size: 35px;
-                color: white;
-            }
-            a {
-            text-decoration: none;
-            }
-            #progress {
-                display: block;
-            }
+        }
+    </script>
+    <style>
+        body{
+            text-shadow: 0.2em 0.3em 0.3em black;
+            /* ⚠ اگر عکس در ریشه ریپو است، مسیر ../ درست است.
+               اگر داخل همین پوشه 5.05-14.02 است، ../ را حذف کن. */
+            background-image: url("../Neon Game City Gaming Wallpaper.png");
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: #24272b;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            direction: rtl;
+            font-size:17px;
+        }
+        h1 { text-shadow: 0.2em 0.3em 0.3em black; font-size: 35px; color: white; }
+        a { text-decoration: none; }
+        #progress { display: block; }
+        #lnx { display: none; }
+        #mods { display: none; }
+        h2 { text-shadow: 0.2em 0.3em 0.3em black; font-size: 30px; color: white; }
+        @font-face { font-family: 'logging'; }
+        #console { font-family: 'logging'; }
 
-            #lnx {
-                display: none;
-            }
-
-            #mods {
-                display: none;
-            }
-            h2 {
-                text-shadow: 0.2em 0.3em 0.3em black;
-                font-size: 30px;
-                color: white;
-            }
-
-            @font-face {
-                font-family: 'logging';
-            }
-
-            #console {
-                font-family: 'logging';
-            }
-            .warning {
-                font-size: 25px;
-                background-color: rgba(0, 0, 0, 0.3);
-                border: 1px solid rgb(255, 255, 255);
-                padding: 10px;
-                margin: 10px 0;
-                border-radius: 10px;
-                text-align: center;
-                color: white;
-            }
-            .btn {
-                background-color: #008000;
-                color: white;
-                width: 227px;
-                height: 46px;
-                padding-bottom: 5px;
-                text-align: center;
-                font-size: 20px;
-                margin-top: 8px;
-                margin-bottom: 8px;
-                margin-left: 5px;
-                margin-right: 5px;
-                border-style: none;
-                transition-duration: 0.4s;
-                cursor: pointer;
-                border-radius: 4px;
-                font-family: vazir; 
-            }
-
-            .btn:hover {
-                background-color: #0069d9;
-            }
-
-            .btn-onln {
-                background-color: #076300;
-            }
-
-            .btn-onln:hover {
-                background-color: #18891b;
-            }
-
-            .btn-toolbox {
-                background-color: #ae2301;
-            }
-
-            .btn-toolbox:hover {
-                background-color: #d42a01;
-            }
-            button {
+        .warning {
+            font-size: 25px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgb(255, 255, 255);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        .btn {
+            background-color: #008000;
+            color: white;
+            width: 227px;
+            height: 46px;
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 20px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            margin-left: 5px;
+            margin-right: 5px;
+            border-style: none;
+            transition-duration: 0.4s;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: vazir;
+        }
+        .btn:hover { background-color: #0069d9; }
+        .btn-onln { background-color: #076300; }
+        .btn-onln:hover { background-color: #18891b; }
+        .btn-toolbox { background-color: #ae2301; }
+        .btn-toolbox:hover { background-color: #d42a01; }
+        button {
             background:rgba(0,0,0,0.5);
-			box-shadow: 0 5px 10px 0 white;
+            box-shadow: 0 5px 10px 0 white;
             border: 2px solid black;
             border-radius: 15px;
             width: 200px;
-            height: 50px;            
+            height: 50px;
             text-align: center;
             margin-left: 10px;
-            }
-            button:hover {
+        }
+        button:hover {
             box-shadow: 0 5px 50px 0 white;
             color: white;
             border-radius: 10px;
-			background-color: #0F0F53;
-            }
-			#console {
-				direction: ltr;
-				text-align: left;   
-				white-space: pre-wrap;
-				color: #FFF;
-				background-color: #6f707433;
-				border-radius: 18px;
-				width: 90%;
-				height: 18%;
-				margin: 0 auto; 
-				border: 1px solid #FFB84D;
-				padding: 10px; 
-				display: flex;
-				align-items: center;
-				position: absolute;
-				bottom: 18px;
-				left: 5px;
-				right: 5px;
-				overflow-y: auto;
-				overflow-x: hidden;
-			}
+            background-color: #0F0F53;
+        }
+        #console {
+            direction: ltr;
+            text-align: left;
+            white-space: pre-wrap;
+            color: #FFF;
+            background-color: #6f707433;
+            border-radius: 18px;
+            width: 90%;
+            height: 18%;
+            margin: 0 auto;
+            border: 1px solid #FFB84D;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            position: absolute;
+            bottom: 18px;
+            left: 5px;
+            right: 5px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        #DebugConsole h3 {
+            color: #FFF;
+            font-size: 1em;
+            font-weight: bold;
+            letter-spacing: .08em;
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 1px solid #FFB84D;
+            border-radius: 18px;
+            padding: 10px;
+            pointer-events: auto;
+            position: absolute;
+            bottom: 25%;
+            align-items: center;
+            display: flex;
+            margin: 0 auto;
+            left: 5%;
+        }
+        .thanks-msg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.75);
+            color: #a78bfa;
+            text-align: center;
+            padding: 12px 10px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 999;
+            border-top: 1px solid rgba(167, 139, 250, 0.4);
+            text-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+        }
+    </style>
+</head>
+<body style="margin-top: 10px;">
+    <h1>Game City - Jailbreak Host for Firmware 5.05 to 14.02 | Designed by Radvin</h1>
+    <hr>
+    <div class="warning">
+        <strong style="font-size: 35px;"><b>مهم</b></strong>
+        <ul style="text-align: right; list-style-position: inside;">
+            <li>درصورتی که با خطا مواجه شدید دوباره تلاش نکنید. فقط کنسول را ری استارت کنید و تلاش کنید</li>
+            <li>این جیلبریک جدید و این هاست در فریمور های 5.05 تا 14.02 هیچ نیازی به فلش ندارد.</li>
+            <li>گلدهن بعد از چند ثانیه به صورت اتوماتیک لود می شود</li>
+            <li>تاریخ بروزرسانی: 1405/08/24</li>
+        </ul>
+    </div>
 
-			#DebugConsole h3 {
-				color: #FFF;
-				font-size: 1em;
-				font-weight: bold;
-				letter-spacing: .08em;
-				background-color: rgba(0, 0, 0, 0.8);
-				border: 1px solid #FFB84D;
-				border-radius: 18px;
-				padding: 10px;
-				pointer-events: auto;
-				position: absolute;
-				bottom: 25%;
-				align-items: center;
-				display: flex;
-				margin: 0 auto;
-				left: 5%;
+    <h1 id="msgs" style="font-size: 30px;margin-top: 60px;margin-bottom: 455px;">در حال جیلبریک... لطفا صبر کنید</h1>
 
-			}
+    <br><br><br><br>
+    <div id="DebugConsole">
+        <h3> Debug Console | Design : Radvin </h3>
+        <div class="console" style="padding: 20px;"><pre id='console'>Ready. Awaiting for Jailbreaking...</pre></div>
+    </div>
 
-            .thanks-msg {
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background: rgba(0, 0, 0, 0.75);
-                color: #a78bfa;
-                text-align: center;
-                padding: 12px 10px;
-                font-size: 18px;
-                font-weight: bold;
-                z-index: 999;
-                border-top: 1px solid rgba(167, 139, 250, 0.4);
-                text-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
-            }
+    <div class="thanks-msg">
+        با تشکر از حسن انتخاب شما کلوپ گیم سیتی
+    </div>
 
-        </style>
-
-    </head>
-    <body style="margin-top: 10px;">
-        <h1>Game City - Jailbreak Host for Firmware 5.05 to 14.02 | Designed by Radvin</h1>
-        <hr>
-        <div class="warning">
-            <strong style="font-size: 35px;"><b>مهم</b></strong> 
-            <ul style="text-align: right; list-style-position: inside;">
-                <li>درصورتی که با خطا مواجه شدید دوباره تلاش نکنید. فقط کنسول را ری استارت کنید و تلاش کنید</li>
-                <li>این جیلبریک جدید و این هاست در فریمور های 5.05 تا 14.02 هیچ نیازی به فلش ندارد.</li>
-                <li>گلدهن بعد از چند ثانیه به صورت اتوماتیک لود می شود</li>
-                <li>تاریخ بروزرسانی: 1405/08/24</li>
-            </ul>
-        </div> 
-
-        <h1 id=msgs style="font-size: 30px;margin-top: 60px;margin-bottom: 455px; ">در حال جیلبریک... لطفا صبر کنید</h1>
-        
-        <br><br><br>
-        <br>
-		<div id="DebugConsole">
-		  <h3> Debug Console | Design : Radvin </h3>
-		
-		  <div class="console" style="padding: 20px;"><pre id='console'>Ready. Awaiting for Jailbreaking...</pre></div>
-		</div>
-
-        <div class="thanks-msg">
-            با تشکر از حسن انتخاب شما کلوپ گیم سیتی
-        </div>
-    </body>
+    <!-- Service Worker برای PC / موبایل (روی PS4 پشتیبانی نمی‌شود و بی‌اثر است) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+            });
+        }
+    </script>
+</body>
 </html>
