@@ -1,0 +1,22 @@
+CACHE MANIFEST
+# Game City Offline Cache - v1.0 - 2026-12-05
+
+CACHE:
+index.html
+includes/style.css
+includes/script.js
+includes/img.jpg
+src/main.js
+src/loader.js
+src/misc.js
+src/workers.js
+src/ps4/constants.js
+src/ps4/kernel.js
+src/ps4/userland.js
+src/src/worker.html
+Neon Game City Gaming Wallpaper.png
+
+NETWORK:
+*
+
+FALLBACK:
